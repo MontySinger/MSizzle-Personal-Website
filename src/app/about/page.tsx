@@ -34,7 +34,7 @@ const FAQ: FaqItem[] = [
   {
     question: "What does Monty Singer write about?",
     answer:
-      "Philosophy, technology, building things, and how to live an attentive life. Essays live at montysinger.com/writing. Monty Monthly is the newsletter.",
+      "Philosophy, technology, building things, and how to live an attentive life. Essays live at montysinger.com/writing.",
   },
   {
     question: "How do I get in touch with Monty Singer?",
@@ -92,7 +92,7 @@ export default function AboutPage() {
         <p>
           I&rsquo;m Monty Singer. I founded Prometheus, an applied AI company:
           we do AI integrations and education for businesses. I write essays
-          here and a monthly letter called Monty Monthly.
+          here.
         </p>
         <p>
           Most of what I do comes down to the same habit. Take something people
@@ -136,16 +136,6 @@ export default function AboutPage() {
           <Link href="/writing" className={linkClass}>
             /writing
           </Link>
-          . Monty Monthly is the letter I send once a month, published on
-          Substack at{" "}
-          <a
-            href="https://montymonthly.substack.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClass}
-          >
-            montymonthly.substack.com
-          </a>
           .
         </p>
         <p>

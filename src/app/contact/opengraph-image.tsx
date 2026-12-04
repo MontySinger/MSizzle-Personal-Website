@@ -13,7 +13,7 @@ export default function Image() {
       <OgCard
         kicker="CONTACT"
         title="Contact"
-        description="Get in touch with Monty Singer: email, X, LinkedIn, and the Monty Monthly newsletter."
+        description="Get in touch with Monty Singer: email, X, and LinkedIn."
         footerLeft="montysinger.com"
       />
     ),

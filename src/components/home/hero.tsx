@@ -4,7 +4,7 @@
    No photo, no marker-block highlight, no pulsing status dot, no link
    marquee — those are deleted outright, not paused or reduced-motion-gated.
 
-   The two brand marks in the meta row are a deliberate, Monty-approved
+   The brand mark in the meta row is a deliberate, Monty-approved
    exception to the pure-mono lock: they render in their real brand colors.
    HP-01's "no photograph in the hero" rule still holds — these are logos,
    not photography.
@@ -70,24 +70,8 @@ export function Hero() {
           <div className="text-xs font-mono uppercase tracking-[0.12em] text-text-muted">
             Writes
           </div>
-          <div className="drop mt-2">
-            <span className="drop-label">Monty Monthly</span>
-            <div className="drop-bay">
-              <a
-                className="drop-logo"
-                href="https://montymonthly.substack.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Monty Monthly"
-              >
-                <Image
-                  src="/logos/monty-monthly.png"
-                  alt="Monty Monthly"
-                  width={180}
-                  height={180}
-                />
-              </a>
-            </div>
+          <div className="text-sm mt-2">
+            <Link href="/writing">Essays</Link>
           </div>
         </div>
         <div>

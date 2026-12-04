@@ -921,7 +921,7 @@ li:last-child > .nav-cell {
 }
 
 /* ── Hero drop-boxes ──
-   The two meta-row entries ("Building Prometheus", "Monty Monthly") sit in a
+   The "Building Prometheus" meta-row entry sits in a
    hard-cornered box. On hover or keyboard focus the box releases its brand
    mark, which drops down out from under the label; clicking the mark opens
    the site. The marks are the one place on the page that carries real brand

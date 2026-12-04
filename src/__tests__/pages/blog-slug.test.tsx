@@ -54,12 +54,6 @@ vi.mock("@/components/blog/related-essays", () => ({
     React.createElement("div", { "data-testid": "related-essays", "data-slug": currentSlug }),
 }));
 
-// Mock NewsletterCta to avoid external concerns
-vi.mock("@/components/blog/newsletter-cta", () => ({
-  NewsletterCta: () =>
-    React.createElement("div", { "data-testid": "newsletter-cta" }),
-}));
-
 // Mock NotionRenderer — pure content rendering, not relevant here
 vi.mock("@/components/notion/notion-renderer", () => ({
   NotionRenderer: ({ blocks }: { blocks: any[] }) =>

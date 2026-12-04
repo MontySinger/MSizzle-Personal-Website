@@ -8,7 +8,6 @@ import { m, AnimatePresence, useReducedMotion } from 'motion/react'
 const OPTIONS = [
   { label: 'X', value: 'x' },
   { label: 'LinkedIn', value: 'linkedin' },
-  { label: 'Monty Monthly', value: 'monty-monthly' },
   { label: 'Prometheus', value: 'prometheus' },
   { label: 'Actually In Person / Monty', value: 'in-person' },
   { label: 'Other', value: 'other' },

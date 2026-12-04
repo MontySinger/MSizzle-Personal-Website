@@ -60,24 +60,21 @@ describe("Hero", () => {
     expect(screen.getByText("Currently")).toBeDefined();
     expect(screen.getByText("Building Prometheus")).toBeDefined();
     expect(screen.getByText("Writes")).toBeDefined();
-    expect(screen.getByText("Monty Monthly")).toBeDefined();
+    expect(screen.getByRole("link", { name: "Essays" }).getAttribute("href")).toBe("/writing");
     expect(screen.getByText("Elsewhere")).toBeDefined();
   });
 
-  it("wraps each brand mark in a drop-box whose logo links out to the site", () => {
+  it("wraps the brand mark in a drop-box whose logo links out to the site", () => {
     const { container } = render(React.createElement(Hero));
 
     const drops = container.querySelectorAll(".drop");
-    expect(drops).toHaveLength(2);
+    expect(drops).toHaveLength(1);
 
-    const [prometheus, monthly] = [...drops];
+    const [prometheus] = [...drops];
 
     // The label sits in the box; the mark is the link released on hover.
     expect(prometheus.querySelector(".drop-label")?.textContent).toBe(
       "Building Prometheus"
-    );
-    expect(monthly.querySelector(".drop-label")?.textContent).toBe(
-      "Monty Monthly"
     );
 
     const promLink = prometheus.querySelector("a.drop-logo");
@@ -85,14 +82,6 @@ describe("Hero", () => {
     expect(promLink?.getAttribute("target")).toBe("_blank");
     expect(promLink?.getAttribute("rel")).toBe("noopener noreferrer");
     expect(promLink?.querySelector("img")).not.toBeNull();
-
-    const mmLink = monthly.querySelector("a.drop-logo");
-    expect(mmLink?.getAttribute("href")).toBe(
-      "https://montymonthly.substack.com"
-    );
-    expect(mmLink?.getAttribute("target")).toBe("_blank");
-    expect(mmLink?.getAttribute("rel")).toBe("noopener noreferrer");
-    expect(mmLink?.querySelector("img")).not.toBeNull();
   });
 
   it("renders the three Elsewhere links resolving to the exact hrefs with safe rel/target", () => {
@@ -115,7 +104,7 @@ describe("Hero", () => {
     expect(email.getAttribute("target")).toBeNull();
   });
 
-  it("renders no photography — only the two brand marks in the meta row", () => {
+  it("renders no photography — only the brand mark in the meta row", () => {
     const { container } = render(React.createElement(Hero));
     const imgs = [...container.querySelectorAll("img")];
 
@@ -125,8 +114,8 @@ describe("Hero", () => {
     // the encoded logo path rather than the raw one.
     // next/image passes SVGs through unoptimized, so its src stays literal
     // while the PNG is rewritten through /_next/image?url=<encoded>.
-    const allowed = ["/logos/prometheus-orb.svg", "logos%2Fmonty-monthly.png"];
-    expect(imgs).toHaveLength(2);
+    const allowed = ["/logos/prometheus-orb.svg"];
+    expect(imgs).toHaveLength(1);
     imgs.forEach((img) => {
       const src = img.getAttribute("src") ?? "";
       expect(allowed.some((path) => src.includes(path))).toBe(true);

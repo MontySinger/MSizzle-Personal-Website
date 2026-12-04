@@ -25,17 +25,6 @@ vi.mock("next/link", () => ({
     React.createElement("a", { href, ...props }, children),
 }));
 
-// Mock NewsletterCarousel — avoid rendering carousel internals (D-04 fold)
-vi.mock("@/components/v3/newsletter-carousel", () => ({
-  NewsletterCarousel: () =>
-    React.createElement("div", { "data-testid": "newsletter-carousel" }),
-}));
-
-// Mock Substack RSS fetch — avoid network calls in tests (D-04 fold)
-vi.mock("@/lib/rss/substack", () => ({
-  fetchMontyMonthlyIssues: vi.fn().mockResolvedValue([]),
-}));
-
 // Mock Notion loader — control data in tests
 // getBlocks must be present in the mock factory so the writing page import
 // does not crash after Phase 19 wires getBlocks + calculateReadingTime.

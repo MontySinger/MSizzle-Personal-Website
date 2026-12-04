@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { getPublishedPosts, getBlocks, type BlogPost } from "@/lib/notion";
 import { calculateReadingTime } from "@/utils/reading-time";
-import { fetchMontyMonthlyIssues } from "@/lib/rss/substack";
 import { RuleStrong } from "@/components/editorial/rule-strong";
 import { EssayGrid, type EssayGridPost } from "@/components/editorial/essay-grid";
 import { PageHeroBand } from "@/components/v3/page-hero-band";
-import { NewsletterCarousel } from "@/components/v3/newsletter-carousel";
 
 // ISR -- matches /, /events cadence (RESEARCH § Pitfall 9). 30 minutes balances
 // fresh Notion-sourced essays against Vercel build minutes on the free tier.
@@ -26,23 +24,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Format an RSS pubDate ("Wed, 02 Jul 2026 12:00:00 GMT") as a readable
- * "July 2, 2026". Falls back to the raw string if the date can't be parsed so
- * the carousel never renders "Invalid Date".
- */
-function formatIssueDate(pubDate: string): string {
-  const d = new Date(pubDate);
-  if (Number.isNaN(d.getTime())) return pubDate;
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(d);
-}
-
-/**
- * /writing -- merged essay archive + Monty Monthly surface (D-03, D-04).
+ * /writing -- essay archive (D-03, D-04).
  *
  * Layout per D-03/D-04 (17.2-03), restyled to match /building:
  *   1. PageHeroBand (v3) -- full-bleed vermilion band, title "Writing"
@@ -58,14 +40,8 @@ function formatIssueDate(pubDate: string): string {
  *      reading-time line, never crashing. Grid uses Phase 19 card-grid
  *      offset-shadow treatment (SC-3): 8px ink shadow, vermilion hover, radius 0.
  *   4. <RuleStrong />
- *   5. Monty Monthly section -- section-scale heading/subtitle (quick task
- *      260722-wov, item 3) above an enlarged NewsletterCarousel fed from
- *      Substack RSS (D-04). /newsletter redirects here (301); no link to
- *      /newsletter anywhere.
- *   6. <RuleStrong />
- *   7. WritingSubscribeCTA -- Substack outbound CTA
  *
- * Defensive fetches: both Notion and Substack failures render gracefully with
+ * Defensive fetches: Notion failures render gracefully with
  * empty content rather than crashing. (T-16-07, T-17.2-05, T-19-04)
  */
 export default async function WritingPage() {
@@ -88,14 +64,6 @@ export default async function WritingPage() {
     )
   );
   const readingTimes = new Map(readingTimeEntries);
-
-  const rawIssues = await fetchMontyMonthlyIssues(6);
-  const carouselIssues = rawIssues.map((issue) => ({
-    title: issue.title,
-    date: formatIssueDate(issue.pubDate),
-    href: issue.link || undefined,
-    thumbnail: issue.thumbnail,
-  }));
 
   // Flat, capped essay grid (quick task 260722-wov item 3) -- delegates
   // year-grouping/expand behavior to <EssayGrid>. Same falsy/unparseable-date
@@ -134,30 +102,6 @@ export default async function WritingPage() {
       </section>
 
       <RuleStrong />
-
-      {/* Monty Monthly section -- folded from deleted /newsletter route (D-04),
-          enlarged to section scale (quick task 260722-wov item 3). Hidden when
-          the Substack RSS fetch returns nothing so we never render a bare
-          heading over an empty carousel. */}
-      {carouselIssues.length > 0 && (
-        <>
-          <section className="px-6 md:px-40 py-24 md:py-32">
-            <span className="font-mono text-xs uppercase tracking-[0.12em] text-text-muted">
-              Newsletter
-            </span>
-            <h2 className="font-display text-2xl md:text-4xl font-extrabold uppercase tracking-[-0.02em] mt-3 mb-4">
-              Monty Monthly
-            </h2>
-            <p className="font-sans text-base text-text-dim max-w-[52ch] mb-10">
-              Monthly essays on building, technology, and the texture of an
-              attentive life, sent straight from Substack.
-            </p>
-            <NewsletterCarousel issues={carouselIssues} />
-          </section>
-
-          <RuleStrong />
-        </>
-      )}
     </>
   );
 }

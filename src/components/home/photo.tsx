@@ -11,7 +11,6 @@
      - Building wide shot (section-building.tsx) x1
      - Work grid (section-work.tsx) x4
      - Things I Love marquee (section-loves.tsx / photo-marquee.tsx) x4
-     - Monty Monthly issue covers (section-newsletter.tsx ISSUES[].cover) x4
 
    Props:
      src?         - image path; when set, renders next/Image (cover) over the frame

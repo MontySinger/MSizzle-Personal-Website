@@ -25,7 +25,7 @@ import { homepageAccentOffsets } from "@/lib/homepage-rows";
  *   ScrollReveals: headless IO island toggling .in on .reveal.
  *
  * page.tsx fetches the Notion/RSS data (Featured projects, published posts,
- * Monty Monthly issues, Things I Love items) and passes it down; this
+ * Things I Love items) and passes it down; this
  * orchestrator stays a sync Server Component and forwards it to each band.
  * Every prop defaults to [] so the tree renders fine with no props (and in
  * tests).

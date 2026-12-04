@@ -6,7 +6,7 @@ import { RuleStrong } from "@/components/editorial/rule-strong";
 export const revalidate = 1800;
 
 const DESCRIPTION =
-  "Get in touch with Monty Singer: email, unsolicited advice, X, LinkedIn, and the Monty Monthly newsletter.";
+  "Get in touch with Monty Singer: email, unsolicited advice, X, and LinkedIn.";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** The five ways to reach Monty. Handles + hrefs mirror the footer's
+/** The four ways to reach Monty. Handles + hrefs mirror the footer's
  *  "Elsewhere" list (src/components/layout/site-footer.tsx). Email is a mailto: and
  *  Unsolicited advice is an internal route; the rest open off-site in a new tab. */
 const LINKS = [
@@ -50,14 +50,6 @@ const LINKS = [
   },
   {
     numeral: "04",
-    title: "Monty Monthly",
-    href: "https://montymonthly.substack.com",
-    handle: "montymonthly.substack.com",
-    action: "Subscribe",
-    external: true,
-  },
-  {
-    numeral: "05",
     title: "Unsolicited advice",
     href: "/advice",
     handle: "Anonymous. Advice, questions, corrections.",

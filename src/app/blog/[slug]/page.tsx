@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 import { getPublishedPosts, getPostBySlug, getBlocks } from '@/lib/notion'
 import { NotionRenderer } from '@/components/notion/notion-renderer'
 import { calculateReadingTime } from '@/utils/reading-time'
-import { NewsletterCta } from '@/components/blog/newsletter-cta'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { RelatedEssays } from '@/components/blog/related-essays'
 import { PageHero, PageCrumb } from '@/components/v3/page-hero'
@@ -157,7 +156,6 @@ export default async function BlogPostPage({ params }: PageProps) {
           <NotionRenderer blocks={blocks as (BlockObjectResponse & { children?: BlockObjectResponse[] })[]} />
         </div>
 
-        <NewsletterCta />
         <RelatedEssays currentSlug={slug} />
       </article>
     </>
