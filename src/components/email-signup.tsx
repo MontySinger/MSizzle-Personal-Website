@@ -3,9 +3,9 @@
 import { useRef, useState, type FormEvent } from "react";
 
 /**
- * Email capture for a future public list. Nothing is sent yet: an address
- * lands in the Email Signups Notion database via /api/subscribe. This is not
- * Monty Monthly, which is private and hand-added.
+ * Email capture for an occasional public list. An address lands in the
+ * Email Signups Notion database via /api/subscribe. This is not Monty
+ * Monthly, which is private and hand-added.
  *
  * A honeypot field plus a time-on-page value give the API route two cheap bot
  * gates, matching the advice form.
@@ -63,8 +63,8 @@ export function EmailSignup() {
       {stage === "form" ? (
         <form onSubmit={onSubmit} className="mt-3" noValidate>
           <p className="text-[var(--color-text)]">
-            I&apos;m not sending one yet. Leave your email and you&apos;ll get
-            the first one when I start.
+            I occasionally share what I&apos;m enjoying. Sign up to be the
+            first to know.
           </p>
           <div className="mt-5 flex items-end gap-4">
             <label htmlFor="email-signup-input" className="sr-only">
@@ -91,9 +91,6 @@ export function EmailSignup() {
               Add me
             </button>
           </div>
-          <p className="mt-4 font-mono text-xs text-[var(--color-text-muted)]">
-            Nothing until I start. Then one click to leave.
-          </p>
           {error && (
             <p role="alert" className="mt-3 font-mono text-xs text-[var(--color-text)]">
               {error}
@@ -115,8 +112,7 @@ export function EmailSignup() {
         </form>
       ) : (
         <p role="status" className="mt-3 text-[var(--color-text)]">
-          You&apos;re on the list. Nothing yet. I&apos;ll write when there&apos;s
-          something worth sending.
+          You&apos;re on the list. Thanks.
         </p>
       )}
     </section>
