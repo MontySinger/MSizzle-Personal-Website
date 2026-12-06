@@ -5,6 +5,7 @@ import { NotionRenderer } from '@/components/notion/notion-renderer'
 import { calculateReadingTime } from '@/utils/reading-time'
 import { Breadcrumbs } from '@/components/seo/breadcrumbs'
 import { RelatedEssays } from '@/components/blog/related-essays'
+import { EmailSignup } from '@/components/email-signup'
 import { PageHero, PageCrumb } from '@/components/v3/page-hero'
 import { RuleStrong } from '@/components/v3/rule-strong'
 import { buildBlogPostMetadata, deriveDescriptionFromBlocks } from '@/lib/seo/blog-metadata'
@@ -155,6 +156,9 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div className="prose max-w-none">
           <NotionRenderer blocks={blocks as (BlockObjectResponse & { children?: BlockObjectResponse[] })[]} />
         </div>
+
+        {/* Shown only once the signup database is configured, so visitors never hit a form that can't save. */}
+        {process.env.NOTION_SIGNUPS_DB_ID && <EmailSignup />}
 
         <RelatedEssays currentSlug={slug} />
       </article>

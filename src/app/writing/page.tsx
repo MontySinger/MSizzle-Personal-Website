@@ -4,6 +4,7 @@ import { calculateReadingTime } from "@/utils/reading-time";
 import { RuleStrong } from "@/components/editorial/rule-strong";
 import { EssayGrid, type EssayGridPost } from "@/components/editorial/essay-grid";
 import { PageHeroBand } from "@/components/v3/page-hero-band";
+import { EmailSignup } from "@/components/email-signup";
 
 // ISR -- matches /, /events cadence (RESEARCH § Pitfall 9). 30 minutes balances
 // fresh Notion-sourced essays against Vercel build minutes on the free tier.
@@ -99,6 +100,12 @@ export default async function WritingPage() {
           task 260722-wov item 3). */}
       <section className="px-6 md:px-40">
         <EssayGrid posts={gridPosts} />
+        {/* Shown only once the signup database is configured. */}
+        {process.env.NOTION_SIGNUPS_DB_ID && (
+          <div className="max-w-[62ch] pb-16">
+            <EmailSignup />
+          </div>
+        )}
       </section>
 
       <RuleStrong />
